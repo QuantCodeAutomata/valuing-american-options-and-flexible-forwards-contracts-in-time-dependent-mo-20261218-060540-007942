@@ -11,7 +11,7 @@ import csv
 import json
 import os
 import time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -56,14 +56,25 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--n", type=int, default=None)
+    ap.add_argument("--time-limit", type=float, default=None,
+                    help="stop pricing new cases after this many seconds (the cases priced so far are summarized)")
     args = ap.parse_args()
     suite = build_suite()
     assert len(suite) == C.EXP6_N_PAPER
     n = len(suite) if args.full else (args.n or C.EXP6_N_RUN)
     cases = select_cases(suite, n, C.EXP6_SEED)
     t0 = time.time()
+    rows: list[dict] = []
     with ProcessPoolExecutor(C.EXP6_WORKERS) as pool:
-        rows = list(pool.map(price_case, cases))
+        futures = [pool.submit(price_case, c) for c in cases]
+        for fut in as_completed(futures):
+            rows.append(fut.result())
+            print(f"priced {len(rows)}/{len(cases)} cases, {time.time() - t0:.0f} s", flush=True)
+            if args.time_limit is not None and time.time() - t0 > args.time_limit:
+                for g in futures:
+                    g.cancel()
+                break
+    rows.sort(key=lambda r: (r["K"], r["T"], r["rd"], r["rf"], r["v0"], r["rho"], r["xi"]))
     elapsed = time.time() - t0
     RESULTS.mkdir(exist_ok=True)
     with open(RESULTS / "exp6_cases.csv", "w", newline="") as f:
