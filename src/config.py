@@ -44,12 +44,32 @@ IECOS_NV = 64            # cosine terms in variance (Section 9.1)
 IECOS_EPS = 1e-6         # quantile level for variance truncation (Section 4.1)
 IECOS_FILTER_ORDER = 4   # order of the exponential frequency filter
 IECOS_ALPHA_V = 36.841361487904734   # -log(1e-16), filter strength
-IECOS_LX = 20.0          # l_x log-price truncation multiplier (Eq. 22)
+IECOS_LX = 10.0          # l_x log-price truncation multiplier of Eq. (22); paper states 20 but with our cumulants and N_x=64 that under-resolves short lags (EEP +8%); 10 reproduces the paper's prices
+IECOS_L3 = 0.5           # l_3 Lord-Kahl skew shift multiplier on the third log-price cumulant (Eq. 22)
+IECOS_LV = 12.0          # l_v variance truncation multiplier for the cumulant rule, in [12,15] (Eq. 21)
+IECOS_VFLOOR = 0.5       # floor on the upper variance bound b_v of the cumulant rule (Eq. 21)
+IECOS_NE = 256           # cosine terms of the European leg inside the boundary equation (not specified in the paper)
+IECOS_AA_DEPTH = 4       # Anderson depth of the per-date fixed point (Section 6.1)
+IECOS_FP_TOL = 1e-10     # sup-norm tolerance of the per-date fixed point on log-levels (paper: 1e-6; tighter here)
+IECOS_FP_MAXITER = 60    # max fixed-point iterations per date (paper: 40 for the global system)
+IECOS_XMIN = -8.0        # lower clip of log-exercise levels (Section 6.1)
+IECOS_LANCZOS_FRAC = 1.0  # sigma_m = sinc(m/(FRAC N_v)), zero at FRAC*N_v (Section 4.1: 'hit zero at N_v'); 0.5 (cut at N_v/2) is ~3x less accurate
+IECOS_CUM_H = 0.1        # finite-difference step of the cumulant stencils in units of 1/std (numerical choice)
 
 # ---- FD reference (Appendix J) ----
 FD_GRID_1 = (100, 50, 120)   # (N_S, N_V, N_t) coarsest grid
 FD_NREF = 3                  # number of nested grids
 FD_RANNACHER_STEPS = 4       # implicit Euler half-steps
+FD_DC_TOL = 1e-13            # relative tolerance of defect correction (paper Appendix J)
+FD_DC_MAXIT = 30             # maximum defect-correction iterations (not specified in the paper)
+FD_SMAX_MIN_FACTOR = 4.0     # minimum S_max / max(S0,K), dimensionless (not specified in the paper)
+FD_SMAX_NSD = 5.0            # S_max/max(S0,K) >= exp(NSD*sqrt(vbar*T)) (not specified in the paper)
+FD_VMAX_NSD = 6.0            # V_max = vbar + NSD*xi_max*sqrt(vbar*min(T,1)) (not specified in the paper)
+FD_CS_FRAC = 0.2             # sinh stretching c_S = FRAC*K, spot units (not specified in the paper)
+FD_CV_FRAC = 0.1             # sinh stretching c_v = FRAC*V_max, variance units (not specified in the paper)
+FD_EX_TOL = 1e-10            # tolerance U-G for flagging the exercise region, relative to max|G| (not specified)
+FD_RICHARDSON_P_RANGE = (1.0, 3.0)   # admissible observed order (paper Appendix J)
+FD_RICHARDSON_P_DEFAULT = 2.0        # order used outside the range (paper Appendix J)
 
 # ---- Experiment 1 (Section 4, Figure 1) ----
 EXP1_TAU = 0.25
