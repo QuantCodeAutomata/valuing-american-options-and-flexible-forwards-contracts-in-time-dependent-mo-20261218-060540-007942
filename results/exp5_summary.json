@@ -1,0 +1,30 @@
+{
+  "full": false,
+  "european_check": {
+    "textbook_cos": 13.663323749009571,
+    "recursive_one_piece": 13.66332374900955,
+    "recursive_three_pieces": 13.663323749009576,
+    "diff_one_piece": -2.1316282072803006e-14,
+    "diff_three_pieces": 5.329070518200751e-15,
+    "tolerance": 1e-07,
+    "within_tolerance": true,
+    "inhomog_recursive": 13.57561204996381,
+    "inhomog_paper": 13.57561,
+    "homog_paper": 13.66332
+  },
+  "models": {
+    "homog": {
+      "european": 13.66332374900955,
+      "reference": 13.685451551234777,
+      "dsinc_iterations": 35,
+      "dsinc_residual": 2.647288053769792e-07
+    },
+    "inhomog": {
+      "european": 13.57561204996381,
+      "reference": 13.6007116936352,
+      "dsinc_iterations": 31,
+      "dsinc_residual": 7.688500405222953e-07
+    }
+  },
+  "wall_seconds": 668.3087281379994
+}

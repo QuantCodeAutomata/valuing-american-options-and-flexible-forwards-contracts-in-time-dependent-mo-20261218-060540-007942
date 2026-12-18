@@ -127,6 +127,21 @@ EXP2_RD, EXP2_RF, EXP2_T = 0.03, 0.025, 0.25
 EXP2_SETTINGS = ((8, 12, 9, 56), (10, 18, 11, 64))   # (n, l, M_v, n_y)
 EXP2_ETA_RANGE = 9.0     # standardized terminal-variance integration range [-9, 9]
 EXP2_N_ETA = 401         # Fourier-inversion nodes in the standardized variable (not specified)
+EXP2_S0, EXP2_K, EXP2_V0 = 100.0, 100.0, 0.05   # spot, strike, initial variance (Section 9.1)
+EXP2_PAPER = {           # Section 9.1 targets: method -> (American, EEP); European put 4.36565
+    "european": (None, None), "fd_reference": (4.37764, 0.01199), "iecos": (4.37768, 0.01203),
+    "dsinc_8_12_9_56": (4.37764, 0.01199), "dsinc_10_18_11_64": (4.37764, 0.01199),
+}
+EXP2_PAPER_EUROPEAN = 4.36565   # European put (Section 9.1)
+EXP2_STD_BOUND = 1.12e-5        # paper bound on the standard deviation of v_t (Section 9.1)
+EXP2_BS_GRID1 = (200, 100)      # (N_S, N_t) coarsest grid of the 1D Black-Scholes FD; doubled twice (numerical choice)
+EXP2_BS_SMAX_MIN_FACTOR = 4.0   # S_max/K >= this, dimensionless (numerical choice)
+EXP2_BS_SMAX_NSD = 5.0          # S_max/K >= exp(NSD sigma sqrt(T)) (numerical choice)
+EXP2_BS_C_FRAC = 0.1            # sinh stretching c = FRAC*K, spot units (numerical choice)
+EXP2_BS_PENALTY = 1e10          # penalty parameter of the American constraint, 1/time (numerical choice)
+EXP2_BS_RANNACHER_STEPS = 2     # initial Crank-Nicolson steps replaced by two implicit-Euler half-steps (Appendix J)
+EXP2_IECOS_TRUNCATION = 'cumulant'   # IECOS truncation rule; the default 'quantile' rule fails (singular least squares) at xi=0.001 (numerical choice)
+EXP2_HESTON_FD_MAX_SECONDS = 60.0   # optional Heston FD reference is kept only if the first grid is cheap enough
 
 # ---- Experiment 3 (Section 9.1, Table 2) ----
 EXP3_KAPPA, EXP3_XI, EXP3_THETA = 0.5, 0.8, 0.05
@@ -136,6 +151,31 @@ EXP3_MC_PATHS = 400_000
 EXP3_MC_STEPS = 128
 EXP3_NODES_ORIG = 12
 EXP3_NODES_REFINED = 18
+EXP3_S0, EXP3_K, EXP3_V0 = 100.0, 100.0, 0.05   # spot, strike, initial variance (Section 9.1)
+EXP3_FD_GRID1 = (100, 50, 120)   # coarsest FD grid, doubled twice (Appendix J)
+EXP3_IECOS_N = 64                # IECOS Nx = Nv (Section 9.1)
+EXP3_PAPER_FD = (0.01033, 0.01119, 0.01261, 0.01378, 0.01481, 0.01620, 0.01751, 0.01842, 0.01944, 0.02081, 0.02207)   # Table 2
+EXP3_PAPER_IECOS = (0.01370, 0.01123, 0.01225, 0.01292, 0.01341, 0.01390, 0.01422, 0.01435, 0.01446, 0.01465, 0.01495)  # Table 2
+EXP3_PAPER_DSINC = (None, 0.01113, 0.01261, 0.01366, 0.01449, 0.01573, 0.01664, 0.01704, 0.01745, 0.01821, None)       # Table 2
+EXP3_RHO_HIGH = 0.9              # correlation of the refinement / spot / interpolation sub-experiments (Section 9.1)
+EXP3_SPOT_VS = (0.0, 0.005, 0.02)        # variances of the exercise-spot check at t=0 (Section 9.1)
+EXP3_PAPER_SPOTS = (88.9, 74.6, 68.0)    # paper exercise spots at rho=0.9 (Section 9.1)
+EXP3_LOWV_LEVEL = 0.005          # variance level of the low-variance occupation probability (Section 9.1)
+EXP3_PAPER_LOWV_PROB = 0.27      # paper time-averaged P(v_t < 0.005) (Section 9.1)
+EXP3_NT_PROB = 400               # time points of the occupation-probability average (numerical choice)
+EXP3_REFINED_NEW_NODES = (1e-5, 0.02, 6)   # six extra geometric nodes between 1e-5 and 0.02 (Section 9.1)
+EXP3_PAPER_REFINE = {"baseline": 0.125, "all": 0.009}   # relative EEP error vs FD at rho=0.9 (Section 9.1)
+EXP3_PAPER_SECONDS = {"dsinc_all": 27.0, "fd_reference": 13.0}   # paper run times in seconds (Section 9.1)
+EXP3_INTERP_V_RANGE = (1e-6, 0.005, 23)    # geometric 'original' nodes below 0.005 (numerical choice, count from Section 9.1)
+EXP3_INTERP_N_DATES = 49         # interior dates t_k = T k/50 (Section 9.1)
+EXP3_PAPER_INTERP = {"12_sqrt": 0.02178, "18_sqrt": 0.00811, "12_quarter": 0.00401, "18_quarter": 0.00148}  # Section 9.1 (assignment of labels as given by the task)
+EXP3_SHORT_T, EXP3_SHORT_U, EXP3_SHORT_V = 0.005, 0.01, 0.0   # short-lag test: dates and boundary variance (Section 9.1)
+EXP3_SHORT_OMEGA_N = 400.0       # Nyquist limit of the Fourier quadrature in the short-lag test (Section 9.1)
+EXP3_PAPER_SHORT = {"fourier": 0.5163, "direct": 0.6662, "mc": 0.6649, "mc_se": 0.0007}   # Section 9.1
+EXP3_MC_SEED = 12345             # RNG seed (numerical choice)
+EXP3_MC_CHUNK = 20_000           # paths per chunk, bounds memory (numerical choice)
+EXP3_SHORT_GRID = 1000           # points of the dense sqrt(v) grid used to evaluate x*(u, .) in the MC (numerical choice)
+EXP3_SHORT_VMAX = 0.05           # upper end of that grid, variance units (numerical choice)
 
 # ---- Experiment 6 (Section 9.2, Appendix J.1) ----
 EXP6_K = (95.0, 100.0, 105.0)
@@ -147,10 +187,34 @@ EXP6_RHO = (-0.7, 0.0, 0.7)
 EXP6_XI = (0.5, 0.9)
 EXP6_KAPPA = 2.0
 
-# ---- Experiment 8 (Section 9.3) ----
-EXP8_VMAX = 2.56489      # upper end of the variance interval for N_x, N_S
+# ---- Experiment 8 (Section 9.3, Eq. 53, Figures 4-5) ----
+EXP8_VMAX = 2.56489      # upper end of the variance interval I for N_x, N_S (Section 9.3)
+EXP8_VMIN = 1.0e-6       # lower end of I (Section 9.3)
 EXP8_RHO_ALT = 0.8       # correlation of Figure 5(b)
 EXP8_V0_ALT = 0.05       # initial variance of Figure 5(a)
+EXP8_NV = 2001           # points of the uniform variance grid for the integral of Eq. (53) (numerical choice)
+EXP8_DATES = (0.0, 0.05, 0.10, 0.15, 0.20)   # dates of Figure 5
+EXP8_FIG4_DATES = (0.09, 0.11, 0.13, 0.15, 0.17, 0.19, 0.21, 0.23)   # dates of the Figure 4 projections
+EXP8_FIG4_V = (0.0, 0.5, 2.5)                # variances of the Figure 4(b) projections
+EXP8_PAPER_NX0 = 0.133   # paper N_x(0)
+EXP8_PAPER_NS0 = 0.254   # paper N_S(0)
+EXP8_PAPER_FIG5A = (0.2565, 0.2485, 0.2415, 0.2335, 0.2205)   # Figure 5(a), N(t) at EXP8_DATES (both v0)
+EXP8_PAPER_FIG5B_LOW = (0.254, 0.249, 0.243, 0.234, 0.220)    # Figure 5(b), rho = -0.4
+EXP8_PAPER_FIG5B_HIGH = (0.294, 0.287, 0.278, 0.264, 0.242)   # Figure 5(b), rho = 0.8
+EXP8_FD_GRID = (200, 100, 240)   # FD grid of the surface cross-check (numerical choice)
+EXP8_PAPER_PRICES = (13.66332, 0.02212, 13.68544)   # European, EEP, American of the benchmark put (Section 9.3)
+
+# ---- Experiment 9 (Section 9.3, Figure 6) ----
+EXP9_DATES = (0.09, 0.11, 0.13, 0.15, 0.17, 0.19, 0.21, 0.23)   # common dates t_i of Delta S*
+EXP9_VMAX = 2.5          # upper end of the common variance grid
+EXP9_NV = 126            # points of the common variance grid (numerical choice)
+EXP9_V_FAR = 1.0         # variance above which the far-field mean of Delta S* is taken
+EXP9_PAPER_HOM = (13.66332, 0.02212, 13.68544)   # European, EEP, American, time-homogeneous (Section 9.3)
+EXP9_PAPER_INH = (13.57561, 0.02509, 13.60070)   # European, EEP, American, time-inhomogeneous (Section 9.3)
+EXP9_PAPER_MAX = 1.7     # paper: largest |Delta S*| (near v = 0)
+EXP9_PAPER_V0_RANGE = (0.29, 1.30)   # paper: range of Delta S*(t_i, 0) over t_i
+EXP9_PAPER_FAR = 0.3     # paper: Delta S* ~ 0.3 for v > 1
+EXP9_QUICK_KW = dict(n=3, l=4, Mv=6, ny=16, Nomega=200)   # coarse DSINC settings of the default (non --full) run (numerical choice)
 
 # ---- Experiment 10 (Section 9.3, flexible forwards) ----
 FF_S0 = 80.0
@@ -159,3 +223,58 @@ FF_V0 = 0.05
 FF_LOWFELLER_KAPPA = 0.05
 FF_LOWFELLER_XI = 2.0
 FF_LOWFELLER_V0 = 0.5
+FF_T1 = 1.0 / 12.0       # start of the delivery window (Table 1)
+FF_PAPER_ROWS = {        # paper values per regime: european, bound, fdr, dsinc, eep_fdr (Section 9.3); None = not stated
+    "i_const": dict(european=-0.0993, bound=-0.0333, fdr=None, dsinc=-0.03315, eep_fdr=None, level_lo=78.0, level_hi=96.0),
+    "ii_table1": dict(european=-0.1134, bound=-0.03470, fdr=-0.03465, dsinc=-0.03470, eep_fdr=0.0787, level_lo=None, level_hi=None),
+    "iii_switched": dict(european=0.0993, bound=0.0993, fdr=None, dsinc=0.10074, eep_fdr=0.0014, level_lo=54.0, level_hi=66.6),
+    "iv_lowfeller": dict(european=-0.1134, bound=-0.0347, fdr=-0.0268, dsinc=-0.0257, eep_fdr=0.0866, level_lo=55.0, level_hi=99.7),
+}
+FF_PAPER_TERMINAL = {"i_const": 95.6, "iii_switched": 66.6}   # paper terminal exercise level at v = 0
+FF_NU = 400              # dates of the grid on [T1, T] for the bound of Eq. (54) (numerical choice)
+FF_VMAX_SURFACE = 7.0    # largest variance shown on the FF surfaces (Figure 10)
+FF_NV_SURFACE = 71       # variance grid points of the surface figures / monotonicity check (numerical choice)
+FF_NT_SURFACE = 41       # date grid points of the surface figures / monotonicity check (numerical choice)
+FF_FD_GRID = (100, 50, 120)   # coarsest of the three nested FD grids of the FF reference (Appendix J)
+FF_FD_GRID_LOWFELLER = (100, 50, 120)   # coarsest of the three nested FD grids for regime (iv)
+FF_PIP = 1.0e-4          # one pip of the exchange rate
+FF_QUICK_KW = dict(n=3, l=4, Mv=6, ny=16, Nomega=200)   # coarse DSINC settings of the default (non --full) run (numerical choice)
+FF_QUICK_FD_GRID = (40, 20, 40)   # coarsest FD grid (three nested) of the default (non --full) run (numerical choice)
+
+# ---- Experiment 5 (Section 9.2, Table 3) ----
+EXP5_CONV_STEPS = {"n": (6, 8), "Mv": (16, 24), "ny": (32, 48)}   # DSINC convergence study: parameter -> (lower, higher) values (Table 3 discussion)
+EXP5_CONV_PAPER = {"n": 1e-7, "Mv": 2e-8, "ny": 1e-6}   # price changes reported by the paper for the steps above, dollars (Section 9.2)
+EXP5_STD_COS_N = 2000    # cosine terms of the textbook Heston COS used as independent European check (numerical choice)
+EXP5_STD_COS_L = 14.0    # truncation multiplier of that COS check on the standard deviation of log-spot (numerical choice)
+EXP5_EURO_TOL = 1e-7     # agreement target recursive piecewise-CF COS vs textbook Heston COS, dollars (task specification)
+EXP5_EURO_PAPER = {"homog": 13.66332, "inhomog": 13.57561}   # European put of Table 3, dollars
+# Table 3 American Put: model -> method -> (price, error vs FD reference, seconds); None = not reported
+EXP5_PAPER = {
+    "homog": {"FD1": (13.68507, -3.8e-4, 0.3), "FD2": (13.68533, -1.2e-4, 1.2), "FD3": (13.68541, -4.0e-5, 17.1),
+              "FD3_noCV": (13.68503, None, None), "FDR": (13.68545, None, 18.6),
+              "IECOS": (13.68558, 1.3e-4, 13.7), "DSINC": (13.68544, -7.2e-6, 8.6)},
+    "inhomog": {"FD1": (13.60027, -4.4e-4, 0.6), "FD2": (13.60057, -1.4e-4, 6.1), "FD3": (13.60066, -4.7e-5, 75.3),
+                "FD3_noCV": (13.60028, None, None), "FDR": (13.60071, None, 82.0),
+                "IECOS": (13.60085, 1.4e-4, 68.4), "DSINC": (13.60070, -1.2e-5, 22.0)},
+}
+
+# ---- Experiment 7 (Section 9.2, Tables 4-5) ----
+EXP7_T = 0.25            # maturity in years (Haentjens & in't Hout benchmarks, Tables 4-5)
+EXP7_RF = 0.0            # foreign rate (Tables 4-5)
+EXP7_SPOTS = (8.0, 9.0, 10.0, 11.0, 12.0)   # spots S0 of groups A, B and Table 4 (strike K = 10)
+EXP7_MAIN = dict(kappa=5.0, theta=0.16, xi=0.9, rho=0.1, rd=0.1, K=10.0)   # coefficients of Table 4 and groups A, B
+EXP7_V0_A = 0.0625       # initial variance of group A (Table 5)
+EXP7_V0_B = 0.25         # initial variance of group B and Table 4
+EXP7_GROUP_C = dict(kappa=1.15, theta=0.0348, xi=0.39, rho=-0.64, rd=0.04, K=100.0, v0=0.0348, spots=(90.0, 100.0, 110.0))   # group C (Table 5)
+EXP7_PUB_A = (2.0, 1.1076, 0.5199, 0.2135, 0.082)   # published values, group A, dollars (Table 5)
+EXP7_PUB_B = (2.0785, 1.3336, 0.7959, 0.4482, 0.2427)   # published values, group B, dollars (Table 5)
+EXP7_PUB_C = (10.0039, 3.2126, 0.9305)   # published values, group C, dollars (Table 5)
+EXP7_PUB_MCS_IT = (2.07880, 1.33390, 0.79620, 0.44860, 0.24330)   # published MCS-IT values, Table 4, dollars
+EXP7_PAPER_FDR_T4 = (2.07837, 1.33364, 0.79598, 0.44828, 0.24281)   # paper FDR, Table 4, dollars
+EXP7_PAPER_IECOS_T4 = (2.07849, 1.33374, 0.79606, 0.44833, 0.24284)   # paper IECOS, Table 4, dollars
+EXP7_PAPER_FD_A = (2.000003, 1.107626, 0.520034, 0.213679, 0.082045)   # paper FD values, group A, dollars (Table 5)
+EXP7_PAPER_FD_B = (2.078372, 1.333641, 0.795984, 0.448277, 0.242808)   # paper FD values, group B, dollars (Table 5)
+EXP7_PAPER_FD_C = (10.002651, 3.209088, 0.928424)   # paper FD values, group C, dollars (Table 5)
+EXP7_PAPER_MAXDIFF_T4 = 1.2e-6   # paper: max |DSINC - FDR| in Table 4, dollars
+EXP7_PAPER_MAXDIFF_T5 = 2.6e-5   # paper: max |DSINC - FDR| in Table 5, dollars
+EXP7_PAPER_PUB_ABOVE_C = (1.2e-3, 3.5e-3)   # paper: published minus FDR range in group C, dollars

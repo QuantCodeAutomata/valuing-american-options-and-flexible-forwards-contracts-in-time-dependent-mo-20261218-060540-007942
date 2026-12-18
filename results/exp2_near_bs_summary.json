@@ -1,0 +1,48 @@
+{
+  "european_heston": 4.365649508174058,
+  "european_black_scholes": 4.365650243678296,
+  "european_paper": 4.36565,
+  "european_diff_heston_vs_bs": -7.355042379586507e-07,
+  "full": true,
+  "cir": {
+    "max_std": 1.1180339887498949e-05,
+    "t_at_max": 0.0975,
+    "std_at_T": 1.1180339887498947e-05,
+    "std_bound_paper": 1.12e-05,
+    "bound_satisfied": true,
+    "bessel_order": 19999999.0,
+    "feller_ratio": 20000000.0
+  },
+  "bs_fd": {
+    "prices": [
+      4.377389465160399,
+      4.377541963902024,
+      4.377600854322127
+    ],
+    "p_obs": 1.3726924676828915,
+    "order_used": 1.3726924676828915,
+    "european_closed_form": 4.365650243678296,
+    "grid1": [
+      200,
+      100
+    ]
+  },
+  "dsinc_8_12_9_56": {
+    "iterations": 40,
+    "residual": 0.001126251199884994
+  },
+  "dsinc_10_18_11_64": {
+    "iterations": 18,
+    "residual": 9.089787496308066e-07
+  },
+  "heston_fd": {
+    "price": 4.377641197481264,
+    "prices": [
+      4.3771819118501405,
+      4.377495102161129,
+      4.377594725653889
+    ],
+    "p_obs": 1.6524816840609104,
+    "seconds": 29.767213447999893
+  }
+}
