@@ -186,6 +186,12 @@ EXP6_V0 = (0.05, 0.09)
 EXP6_RHO = (-0.7, 0.0, 0.7)
 EXP6_XI = (0.5, 0.9)
 EXP6_KAPPA = 2.0
+EXP6_S0 = 100.0          # spot (Appendix J.1)
+EXP6_N_RUN = 96          # cases priced in the default run (paper: all 432; reduced to fit the time limit)
+EXP6_N_PAPER = 432       # cases of the paper's suite
+EXP6_SEED = 20260101     # seed of the random subset of cases (not specified in the paper)
+EXP6_FD_GRID_RUN = (400, 200, 480)    # finest FD grid of Section 9.2 / Appendix J (N_S, N_V, N_t)
+EXP6_WORKERS = 4         # parallel processes
 
 # ---- Experiment 8 (Section 9.3, Eq. 53, Figures 4-5) ----
 EXP8_VMAX = 2.56489      # upper end of the variance interval I for N_x, N_S (Section 9.3)
