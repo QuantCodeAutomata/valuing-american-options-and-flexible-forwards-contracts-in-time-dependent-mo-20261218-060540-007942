@@ -1,0 +1,220 @@
+{
+  "low_feller": {
+    "kappa": 0.5,
+    "theta": 0.05,
+    "xi": 0.8,
+    "v0": 0.05,
+    "tau": 0.25,
+    "feller": 0.07812499999999999,
+    "df": 0.15624999999999997,
+    "nc": 1.1735021804690366,
+    "scale_c": 0.0376009911729295,
+    "cumulant": {
+      "a_v": -1.981190397920854,
+      "b_v": 2.081190397920854,
+      "N_v": 64,
+      "min_reconstruction": -0.275572430428345,
+      "argmin_v": 0.23,
+      "v_report": 0.05,
+      "reconstruction_at_v_report": 5.755497113075076,
+      "exact_at_v_report": 3.1346975593397977,
+      "max_abs_error_incl_near0": 2244.2906802449847,
+      "max_abs_error_excl_near0": 53.821763236175826,
+      "rel_l2_error_excl_near0": 0.7488091450134166,
+      "mass_inside_interval_exact": 0.9999999999563194,
+      "decay_fit_range": [
+        32,
+        512
+      ],
+      "decay_loglog_slope": -0.0957609569569089,
+      "decay_blocks": [
+        [
+          32,
+          63
+        ],
+        [
+          64,
+          127
+        ],
+        [
+          128,
+          255
+        ],
+        [
+          256,
+          511
+        ]
+      ],
+      "decay_block_max": [
+        0.27025366542012075,
+        0.24640702593062566,
+        0.23527628333621528,
+        0.21997508966972842
+      ],
+      "decay_block_slopes": [
+        -0.13327079227634753,
+        -0.06668749368966248,
+        -0.09701573932713166
+      ],
+      "decay_expected_slope_low_feller": -0.07812499999999999
+    },
+    "quantile": {
+      "a_v": 1.3006951357372802e-75,
+      "b_v": 1.2129835025265439,
+      "N_v": 64,
+      "min_reconstruction": -5.970746693064356,
+      "argmin_v": 0.0275,
+      "v_report": 0.05,
+      "reconstruction_at_v_report": 8.523503673869598,
+      "exact_at_v_report": 3.1346975593397977,
+      "max_abs_error_incl_near0": 2199.751913084827,
+      "max_abs_error_excl_near0": 39.0648882569206,
+      "rel_l2_error_excl_near0": 1.7217099032218228,
+      "mass_inside_interval_exact": 0.9999979999999999,
+      "decay_fit_range": [
+        32,
+        512
+      ],
+      "decay_loglog_slope": -0.07884017685271713,
+      "decay_blocks": [
+        [
+          32,
+          63
+        ],
+        [
+          64,
+          127
+        ],
+        [
+          128,
+          255
+        ],
+        [
+          256,
+          511
+        ]
+      ],
+      "decay_block_max": [
+        0.7894141805660128,
+        0.7455198858347494,
+        0.7065674434189129,
+        0.669826923321456
+      ],
+      "decay_block_slopes": [
+        -0.08253560002329587,
+        -0.07741955960309399,
+        -0.07703891001496921
+      ],
+      "decay_expected_slope_low_feller": -0.07812499999999999
+    }
+  },
+  "high_feller": {
+    "kappa": 2.0,
+    "theta": 0.09,
+    "xi": 0.3,
+    "v0": 0.09,
+    "tau": 0.25,
+    "feller": 4.0,
+    "df": 8.0,
+    "nc": 12.331952660294386,
+    "scale_c": 0.004426530078232874,
+    "cumulant": {
+      "a_v": -0.48648667794621325,
+      "b_v": 0.6664866779462132,
+      "N_v": 64,
+      "min_reconstruction": -0.015111346970395068,
+      "argmin_v": 0.0015,
+      "v_report": 0.05,
+      "reconstruction_at_v_report": 7.739403457020566,
+      "exact_at_v_report": 7.732620520077047,
+      "max_abs_error_incl_near0": 0.015468164911699544,
+      "max_abs_error_excl_near0": 0.015468164911699544,
+      "rel_l2_error_excl_near0": 0.0007544776462278207,
+      "mass_inside_interval_exact": 1.0,
+      "decay_fit_range": [
+        32,
+        512
+      ],
+      "decay_loglog_slope": -4.693165189947967,
+      "decay_blocks": [
+        [
+          32,
+          63
+        ],
+        [
+          64,
+          127
+        ],
+        [
+          128,
+          255
+        ],
+        [
+          256,
+          511
+        ]
+      ],
+      "decay_block_max": [
+        0.04358956553878805,
+        0.0017006215423224231,
+        5.46177908357519e-05,
+        2.678317546440931e-06
+      ],
+      "decay_block_slopes": [
+        -4.679848800964112,
+        -4.96054734640625,
+        -4.349972036987439
+      ],
+      "decay_expected_slope_low_feller": -4.0
+    },
+    "quantile": {
+      "a_v": 0.002807062053327641,
+      "b_v": 0.34831729086922586,
+      "N_v": 64,
+      "min_reconstruction": 0.0013464215731806561,
+      "argmin_v": 0.3,
+      "v_report": 0.05,
+      "reconstruction_at_v_report": 7.732635983222002,
+      "exact_at_v_report": 7.732620520077047,
+      "max_abs_error_incl_near0": 0.01296211274451347,
+      "max_abs_error_excl_near0": 0.009671577142520187,
+      "rel_l2_error_excl_near0": 0.00010559759921220346,
+      "mass_inside_interval_exact": 0.9999979999999999,
+      "decay_fit_range": [
+        32,
+        512
+      ],
+      "decay_loglog_slope": -4.069358916621656,
+      "decay_blocks": [
+        [
+          32,
+          63
+        ],
+        [
+          64,
+          127
+        ],
+        [
+          128,
+          255
+        ],
+        [
+          256,
+          511
+        ]
+      ],
+      "decay_block_max": [
+        0.00045645395752680085,
+        6.377248122321423e-06,
+        1.1173495035072929e-06,
+        6.733095041494605e-08
+      ],
+      "decay_block_slopes": [
+        -6.161391518950167,
+        -2.5128534868325283,
+        -4.052666887345315
+      ],
+      "decay_expected_slope_low_feller": -4.0
+    }
+  }
+}

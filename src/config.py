@@ -27,9 +27,31 @@ DSINC_N = 5              # polynomial degree in time collocation
 DSINC_L = 6              # Gauss-Legendre nodes for the time integral
 DSINC_NY = 40            # terminal-variance quadrature nodes
 DSINC_MV = 12            # variance nodes of the surface
-DSINC_NOMEGA = 600       # frequency quadrature nodes
-DSINC_OMEGA_N = 60.0     # half-width of the Nyquist band Omega (not specified in the paper)
+DSINC_NOMEGA = 600       # frequency nodes of the Nyquist band; used as N_omega/2 composite Gauss-Legendre nodes on [0, omega_N] by conjugate symmetry
+DSINC_OMEGA_N = 400.0    # half-width omega_N = pi/dx of the Nyquist band Omega (Section 9.1 uses 400 for the short-lag check; standard value not specified in the paper)
+DSINC_BAND_TOL = 1e-9    # per-node band cut: |Psi/Psi_0| / omega below this ends the band (not specified in the paper)
+DSINC_BAND_PROBES = 48   # geometric probe frequencies used to locate the band cut (not specified in the paper)
+DSINC_ALPHA_SMOOTH = 4   # order k of the Beta smoothing map of the Gauss-Legendre rule in alpha = F_0(y) (not in the paper; 0 = plain rule)
+DSINC_PANEL0 = 2.0       # width of the first frequency panel next to the payoff pole at omega = i chi (not specified in the paper)
+DSINC_PANEL0_SHARE = 6   # the first panel gets N_omega / (2 SHARE) nodes (not specified in the paper)
+DSINC_PANEL_MAX = 40.0   # maximum width of the remaining frequency panels (not specified in the paper)
+DSINC_L_FINAL = 24       # time nodes of the single final premium integral at (x0, v0) (cheap, one conditioning state; not specified in the paper)
+DSINC_EULER_A = 18.4     # Bromwich-line offset A (discretization error ~ e^{-A}) of the Euler inversion of the variance transform (not specified in the paper)
+DSINC_EULER_N = 20       # plain terms of the Euler-summed series (not specified in the paper)
+DSINC_EULER_M = 12       # Euler averaging order (not specified in the paper)
+DSINC_OMEGA_CHEB = 24    # Chebyshev nodes in omega at which the inverted transform difference is evaluated (not specified in the paper)
+DSINC_ALPHA_FLOOR = 1e-7  # nodes with reference CDF below this are not inverted; the transform-difference ratio is frozen there (not specified in the paper)
+DSINC_EULER_GROUP = 5    # variance nodes per Euler-inversion batch (each batch uses its own Riccati sub-step count; numerical choice)
+DSINC_DIRECT_OMEGA_MAX = 1.0e4   # frequency cap of the untruncated ('direct') short-lag exercise probability (not specified in the paper)
+DSINC_DIRECT_NODES = 4000        # half-band nodes of the untruncated short-lag exercise probability (not specified in the paper)
+DSINC_Y_TINY = 1e-300    # smallest variance node returned by the low-Feller quantile bisection (numerical choice)
+DSINC_Y_RESOLVED_MIN = 1e-9   # nodes below this variance are not Laplace-inverted, value frozen from the first resolved node (not specified in the paper)
+DSINC_COARSE = (2, 3, 16, 200)   # (n, l, n_y, N_omega) of the coarse solve providing X_0 (Section 6.1; values not specified in the paper)
+DSINC_BS_ETA_RANGE = 9.0     # half-range of the standardized terminal variance, near-BS check (Section 9.1)
+DSINC_BS_KMAX = 14.0         # half-width of the standardized Fourier grid of the tilted density (not specified in the paper)
+DSINC_BS_NK = 561            # nodes of that Fourier grid (not specified in the paper)
 DSINC_CHI = -1.0         # damping factor (Remark 1)
+DSINC_DIRECT_SD_MIN = 6.0   # cond_var_mean: nodes with omega_N * sd(x_u | endpoints) below this use the Gaussian formula (not specified in the paper)
 ANDERSON_DEPTH = 4       # Anderson acceleration depth (Section 6.1)
 FP_TOL = 1e-6            # sup-norm tolerance of the fixed point (Section 6.1)
 FP_MAXITER = 40          # maximum fixed-point iterations (Section 6.1)
@@ -79,6 +101,25 @@ EXP1_NV = 64             # COS terms (Section 4)
 EXP1_LV = 12.0           # cumulant truncation multiplier l_v in [12,15] (Eq. 21)
 EXP1_FLOOR = 0.5         # floor on b_v (Eq. 21)
 EXP1_VMAX_PLOT = 0.3     # plot range upper limit for v
+EXP1_QUANTILE_EPS = 1e-6  # quantile level of the alternative truncation rule (Section 4.1; sensitivity)
+EXP1_V_STEP = 0.0005     # spacing of the plot/error grid in v (numerical choice)
+EXP1_V_NEAR0 = 1e-5      # extra evaluation point near the variance origin (numerical choice)
+EXP1_V_REPORT = 0.05     # variance at which exact and reconstructed values are compared (Figure 1 discussion)
+EXP1_M_MAX = 512         # largest cosine index of the coefficient decay study (numerical choice)
+EXP1_FIT_RANGE = (32, 512)   # index range of the log-log slope fit, dyadic blocks [2^k, 2^(k+1)) (numerical choice)
+
+# ---- Experiment 4 (Section 9.1, Proposition 2: American Put-Call duality) ----
+EXP4_RHO_HIGH = 0.9      # second constant-coefficient case: rho = 0.9 (Section 9.1)
+EXP4_GRIDS = ((100, 50, 120), (200, 100, 240), (400, 200, 480))   # (N_S, N_V, N_t), j=1,2,3 doubling all (Appendix J)
+EXP4_S0_ALT = 90.0       # spot of the time-dependent case with interchanged spot/strike (Section 9.1)
+EXP4_MAX_WORKERS = 2     # concurrent processes (resource limit, not from the paper)
+# paper deltas Delta_j = P(M) - C(M_hat), Delta_ext (Section 9.1): case -> (Delta_1, Delta_2, Delta_3, Delta_ext)
+EXP4_PAPER = {
+    "const_rho-0.4": (-5.17e-5, -1.43e-5, -3.69e-6, -1.55e-7),
+    "const_rho0.9": (-1.49e-4, -4.11e-5, -1.07e-5, -5.79e-7),
+    "timedep_S100": (-6.79e-5, -1.89e-5, None, None),
+    "timedep_S90": (-8.32e-5, -2.25e-5, None, None),
+}
 
 # ---- Experiment 2 (Section 9.1, near Black-Scholes limit) ----
 EXP2_KAPPA, EXP2_XI, EXP2_THETA, EXP2_RHO = 200.0, 0.001, 0.05, 0.0
