@@ -164,7 +164,30 @@ Recursive European leg vs. textbook Heston COS: difference 2e-14 (one piece) and
 reproduced.
 
 ## Experiment 6 - 432-case American Put parameter suite
-EXP6_PLACEHOLDER
+Files: `exp6_cases.csv` (one row per priced case, indexed by parameters), `exp6_summary.json`. Executed configuration:
+a seeded random subset of 144 of the 432 cases (112 with Fe < 1; the full suite has 324 with Fe < 1 and a smallest
+Feller ratio of 0.2469, both matching the paper). Each case is priced with IECOS, DSINC and the FD solver on the finest
+grid (400, 200, 480) with the European control variate, and d_m = |P_m - P_FD|.
+
+| Statistic | Here (144 cases) | Paper (432 cases) | Verdict |
+|---|---|---|---|
+| median d_IECOS | 1.20e-3 | 7.2e-2 | not reproduced |
+| median d_DSINC | 2.71e-5 | 4.3e-3 | not reproduced |
+| share d_IECOS > 1e-2 | 10.4% | 84% | not reproduced |
+| max d_IECOS | 0.128 | 1.46 | not reproduced |
+| share d_DSINC < 1e-2 | 100% | 71% | not reproduced (opposite direction: more accurate) |
+| max d_DSINC | 4.8e-3 | < 8e-2 | reproduced (bound holds) |
+| median of d_IECOS / d_DSINC | 47 | about 12 | not reproduced |
+| 90th percentile of d_IECOS / d_DSINC | 287 | about 250 | reproduced (within 15%) |
+
+Qualitative results: DSINC is more accurate than IECOS in the median (reproduced). IECOS differences grow with
+maturity (median 1.9e-4, 2.0e-3, 2.9e-3 for T = 0.25, 1, 2) and with vol-of-vol (median 9.3e-4 for xi = 0.5, 1.3e-3
+for xi = 0.9; share above 1e-2: 5.8% vs. 14.7%) - reproduced. IECOS differences are not larger at Fe < 1 than
+at Fe >= 1 in the median (1.1e-3 vs. 1.7e-3), and the share above 1e-2 is similar (10.7% vs. 9.4%) - not
+reproduced; IECOS differences above 1e-2 are rare among Fe >= 1 cases here, whereas the paper reports them in most.
+Wall time was about 87 s per case per worker on 4 processes for all three pricers combined (the paper: about 2 s per
+case for each spectral method); not reproduced.
+
 
 ## Experiment 7 - Cross-validation against Haentjens and in't Hout (2015) benchmarks
 Files: `exp7_table4.csv`, `exp7_table5.csv`, `exp7_summary.json`.
@@ -193,9 +216,9 @@ Files: `exp8_nonlinearity.csv`, `exp8_summary.json`, `exp8_surface.png`. DSINC s
 | European, EEP, American | 13.66332, 0.022122, 13.685446 | 13.66332, 0.02212, 13.68544 | reproduced |
 | N_x(0) | 0.1325 | 0.133 | reproduced |
 | N_S(0) | 0.2533 | 0.254 | reproduced |
-| N_S(t), t = 0, .05, .10, .15, .20 (rho = -0.4) | 0.2533, 0.2487, 0.2423, 0.2335, 0.2191 | 0.254, 0.249, 0.243, 0.234, 0.220 | reproduced (within 0.001) |
-| N_S(t), v_0 = 0.05 vs 0.5 | identical | identical (Fig. 5(a): 0.253, 0.248, 0.242, 0.234, ...) | reproduced |
-| N_S(t), rho = 0.8 | 0.2950, 0.2872, 0.2772, 0.2635, 0.2420 | 0.294, 0.287, 0.278, 0.264, 0.242 | reproduced (within 0.001) |
+| N_S(t), t = 0, .05, .10, .15, .20 (rho = -0.4) | 0.2533, 0.2487, 0.2423, 0.2335, 0.2191 | 0.254, 0.249, 0.243, 0.234, 0.218 | reproduced (within 0.0011) |
+| N_S(t), v_0 = 0.05 vs 0.5 | identical | identical (0.253, 0.248, 0.242, 0.234, 0.218) | reproduced |
+| N_S(t), rho = 0.8 | 0.2950, 0.2872, 0.2772, 0.2635, 0.2420 | 0.295, 0.288, 0.278, 0.264, 0.241 | reproduced (within 0.001) |
 
 N_x is 0.1325 at rho = -0.4 and 0.1639 at rho = 0.8, i.e. the log-exercise boundary departs from its chord, as in the
 paper (verdict: reproduced). The N_S(t) curve of the FD surface (`N_S_fd`) is also reported in the csv.
@@ -247,7 +270,12 @@ The EEP of regime (iv) (0.0865) exceeds that of regime (ii) (0.0787): reproduced
 bound in regimes (i)-(iii): reproduced.
 
 ## Deviations from the paper
-EXP6_DEVIATIONS
+- Experiment 6: 144 randomly selected cases (seed 20260101) of the 432 were priced; the paper prices all 432. The full
+  suite exceeded the replication's time limit (about 87 s per case per worker, estimated 2.6 h for 432 cases on 4
+  processes); `python -m exp.exp6_suite --full` runs it. The magnitudes of both the IECOS and DSINC differences are far
+  below the paper's, with a different IECOS pattern over the Feller ratio; the FD comparison value here is the (400, 200,
+  480) grid with the control variate, and the paper's per-case grid choice and IECOS settings for this suite are not
+  specified. The cause of the gap was not identified, and the smaller subset is not claimed to be the cause.
 - Data: the paper uses synthetic model parameters only; no market-data source is involved.
 - Time-homogeneous modification of Table 1 (C_rd = C_rf = c_theta = 0, xi_i = xi_1, rho_i = rho_1): xi = 0.80, rho = -0.40,
   theta = a_theta + b_theta = 0.6 (the first-interval values of Table 1).
@@ -269,5 +297,7 @@ EXP6_DEVIATIONS
 - Experiment 3: the short-lag exercise-probability comparison (0.5163 / 0.6662 / 0.6649) and the interpolation-error
   magnitudes (0.02178, 0.00811, 0.00401, 0.00148), the IECOS shortfall pattern at rho = 0 and the IECOS entry at
   rho = -1, and the paper's 12.5% DSINC premium error at rho = 0.9 (see Experiment 3).
+- Experiment 6: the paper's medians, exceedance shares and maxima of the IECOS and DSINC differences, the median ratio of 12, and the
+  ~2 s per case timings (see Experiment 6); the 288 cases not run.
 - Experiment 5: the single-threaded DSINC timings of the paper (8.6 s, 22 s).
 - Experiment 5: the inhomogeneous-model convergence study (only run with `--full`).

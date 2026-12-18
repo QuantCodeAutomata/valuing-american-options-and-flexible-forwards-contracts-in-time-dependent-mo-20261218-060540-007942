@@ -204,9 +204,9 @@ EXP8_FIG4_DATES = (0.09, 0.11, 0.13, 0.15, 0.17, 0.19, 0.21, 0.23)   # dates of 
 EXP8_FIG4_V = (0.0, 0.5, 2.5)                # variances of the Figure 4(b) projections
 EXP8_PAPER_NX0 = 0.133   # paper N_x(0)
 EXP8_PAPER_NS0 = 0.254   # paper N_S(0)
-EXP8_PAPER_FIG5A = (0.2565, 0.2485, 0.2415, 0.2335, 0.2205)   # Figure 5(a), N(t) at EXP8_DATES (both v0)
-EXP8_PAPER_FIG5B_LOW = (0.254, 0.249, 0.243, 0.234, 0.220)    # Figure 5(b), rho = -0.4
-EXP8_PAPER_FIG5B_HIGH = (0.294, 0.287, 0.278, 0.264, 0.242)   # Figure 5(b), rho = 0.8
+EXP8_PAPER_FIG5A = (0.253, 0.248, 0.242, 0.234, 0.218)   # Figure 5(a), N(t) at EXP8_DATES (both v0)
+EXP8_PAPER_FIG5B_LOW = (0.254, 0.249, 0.243, 0.234, 0.218)    # Figure 5(b), rho = -0.4
+EXP8_PAPER_FIG5B_HIGH = (0.295, 0.288, 0.278, 0.264, 0.241)   # Figure 5(b), rho = 0.8
 EXP8_FD_GRID = (200, 100, 240)   # FD grid of the surface cross-check (numerical choice)
 EXP8_PAPER_PRICES = (13.66332, 0.02212, 13.68544)   # European, EEP, American of the benchmark put (Section 9.3)
 
